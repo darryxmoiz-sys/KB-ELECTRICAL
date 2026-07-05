@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+::selection { background: #f97316; color: #000; }
+
+/* Signature element: the "live wire" — a dashed current trace that runs
+   down the page connecting each section, with glowing junction nodes.
+   Visible on lg+ screens only; kept quiet everywhere else. */
+.wire-track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(249, 115, 22, 0.55) 0px,
+    rgba(249, 115, 22, 0.55) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  animation: currentFlow 1.6s linear infinite;
+}
+
+.wire-node {
+  position: absolute;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #f97316;
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15), 0 0 18px rgba(249, 115, 22, 0.9);
+}
+
+.grid-fade {
+  background-image:
+    linear-gradient(rgba(249, 115, 22, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249, 115, 22, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire-track { animation: none; }
+}
